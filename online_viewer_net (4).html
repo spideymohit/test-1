@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohit Barahate | Product & Curiosity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,800;1,600&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNMHZPN83K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-ZNMHZPN83K');
+    </script>
+    <style>
+        /* --- Base & Design System --- */
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #FDFBF6;
+            color: #312F2F;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; font-weight: 800; }
+        .accent-color { color: #E07A5F; }
+        .bg-footer { background-color: #F0EBE3; }
+
+        /* --- Main Page Section Styling --- */
+        .content-section {
+            width: 100%;
+            padding: 6rem 2rem;
+            border-bottom: 1px solid #EAE6E1;
+        }
+        #scene-hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bg-alt { background-color: #F9F7F3; }
+
+        /* --- Header & Navigation --- */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            color: #312F2F;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: #E07A5F;
+        }
+        
+        /* --- Main Page Animations & Interactions --- */
+        .animate-wave { display: inline-block; transform-origin: 70% 70%; animation: wave-text 2.5s infinite; }
+        @keyframes wave-text { 0%, 60%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+        .creative-underline { text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: #E07A5F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        .fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in-up.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* --- Main Page Component Styling --- */
+        .hub-card { background-color: #FFFFFF; border-radius: 1rem; padding: 2rem; border: 1px solid #EAE6E1; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; text-align: left; }
+        .hub-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .about-card { padding: 1rem; border-radius: 0.75rem; transition: all 0.3s ease; }
+        .about-card.featured { background-color: #F5F2EE; transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,0,0,0.04); }
+        .testimonial-card { background-color: #ffffff; border-radius: 0.75rem; padding: 1rem; padding-top: 2.5rem; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.07); transition: all 0.3s ease; max-width: 320px; margin: 0 auto; }
+        .testimonial-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .testimonial-quote { font-family: 'Kalam', cursive; font-size: 1rem; line-height: 1.6; color: #4A4A4A; }
+        .testimonial-avatar { width: 45px; height: 45px; border-radius: 9999px; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: absolute; top: -22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; font-weight: 600; color: white; font-size: 1.1rem; }
+        .testimonial-card.is-hidden { display: none; }
+        .rotate-neg-2 { transform: rotate(-2deg); } .rotate-1 { transform: rotate(1deg); } .rotate-neg-1-5 { transform: rotate(-1.5deg); } .rotate-1-8 { transform: rotate(1.8deg); }
+        @media (max-width: 639px) { .testimonial-card.rotate-neg-2, .testimonial-card.rotate-1, .testimonial-card.rotate-neg-1-5, .testimonial-card.rotate-1-8 { transform: rotate(0deg); } .about-card.featured { transform: scale(1); } }
+
+        /* --- Floating Action Button & Toast --- */
+        .fab-menu-item { position: absolute; bottom: 0; right: 0; opacity: 0; transform: scale(0.5); transition: all 0.3s ease; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+        .fab-container.is-active .fab-menu-item { opacity: 1; transform: scale(1); pointer-events: auto; }
+        .fab-container.is-active .fab-menu-item:nth-child(1) { transform: translateY(-65px) scale(1); } .fab-container.is-active .fab-menu-item:nth-child(2) { transform: translateY(-125px) scale(1); } .fab-container.is-active .fab-menu-item:nth-child(3) { transform: translateY(-185px) scale(1); } .fab-container.is-active .fab-menu-item:nth-child(4) { transform: translateY(-245px) scale(1); }
+        .fab-main-btn { transition: transform 0.3s ease; }
+        .fab-container.is-active .fab-main-btn { transform: rotate(135deg); }
+        #copy-toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: #312F2F; color: #FDFBF6; padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 500; opacity: 0; transition: all 0.4s ease; z-index: 100; }
+        #copy-toast.show { bottom: 30px; opacity: 1; }
+
+        /* --- STYLES FOR WORK VIEW --- */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        .accent-bg { background-color: #E07A5F; }
+        .section-bg-alt { background: linear-gradient(180deg, #F8F5F0 0%, #FDFBF6 100%); border-radius: 24px; }
+        .work-container { display: flex; padding-top: 80px; max-width: 1600px; margin: 0 auto; height: 100vh; }
+        .work-sidebar { width: 420px; flex-shrink: 0; padding: 3rem 4rem; height: calc(100vh - 80px); position: sticky; top: 80px; }
+        .work-content { flex-grow: 1; padding: 1rem 2rem; height: calc(100vh - 80px); overflow-y: auto; }
+        .work-section { padding: 2.5rem 2rem; }
+        .work-content-inner { display: flex; flex-direction: column; min-height: 100%; }
+        .work-nav-link { display: block; padding: 0.5rem 1rem; margin: 0.25rem -1rem; border-radius: 8px; font-weight: 600; transition: color 0.3s ease; position: relative; overflow: hidden; }
+        .work-nav-link::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background-color: #F0EBE3; border-radius: 8px; transform: translateX(-101%); transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); z-index: -1; }
+        .work-nav-link:hover::before, .work-nav-link.active::before { transform: translateX(0); }
+        .work-nav-link.active { color: #E07A5F; }
+        .gradient-underline { background-image: linear-gradient(120deg, #f6d365 0%, #fda085 100%); background-repeat: no-repeat; background-size: 100% 0.2em; background-position: 0 88%; padding-bottom: 2px; }
+        .experience-timeline { position: relative; padding-left: 40px; }
+        .timeline-line { position: absolute; left: 10px; top: 10px; bottom: 10px; width: 4px; background-color: #EAE2D8; border-radius: 2px; }
+        #timeline-progress { width: 100%; height: 0%; background: #81B29A; border-radius: 2px; }
+        .experience-card { position: relative; background-color: white; border: 2px solid #EAE2D8; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; cursor: pointer; }
+        .experience-card::before { content: ''; position: absolute; left: -41px; top: 18px; width: 22px; height: 22px; background-color: #EAE2D8; border: 4px solid #F8F5F0; border-radius: 50%; transition: all 0.4s ease; z-index: 1; }
+        .experience-card.active { transform: translateY(-8px) scale(1.01); border-color: #81B29A; box-shadow: 0 2px 4px rgba(0,0,0,0.02), 0 8px 16px rgba(0,0,0,0.05), 0 15px 30px -10px rgba(49, 47, 47, 0.1); }
+        .experience-card.active::before { background-color: #81B29A; transform: scale(1.1); }
+        .details-content { max-height: 0; overflow: hidden; transition: max-height 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), margin-top 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .experience-card.expanded .details-content { max-height: 500px; margin-top: 1rem; }
+        .expand-icon { transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .experience-card.expanded .expand-icon { transform: rotate(180deg); }
+        .project-card { background-color: white; border-radius: 12px; padding: 1.5rem; border: 1px solid #EAE2D8; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(0,0,0,0.03), 0 4px 8px rgba(0,0,0,0.06); }
+        .project-tag { background-color: #F0EBE3; color: #81B29A; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; font-family: 'Roboto Mono', monospace; text-transform: uppercase; }
+        .job-title { font-family: 'Nunito', sans-serif; font-style: italic; font-weight: 600; }
+    </style>
+</head>
+<body class="relative">
+
+    <header class="w-full fixed top-0 left-0 p-4 sm:p-6 z-40">
+        <div class="container mx-auto max-w-7xl flex justify-center items-center">
+            <nav id="main-nav" class="hidden md:flex justify-center items-center space-x-4 md:space-x-8 bg-[#FDFBF6]/90 backdrop-blur-sm py-3 px-6 rounded-full shadow-sm w-max mx-auto">
+                <a href="#" data-view="about" class="nav-link active text-sm sm:text-base">About Me</a>
+                <a href="#" data-view="work" class="nav-link text-sm sm:text-base">My Work</a>
+                <a href="#" data-view="testimonials" class="nav-link text-sm sm:text-base">Kind Words</a>
+            </nav>
+            <div class="md:hidden w-full flex justify-end">
+                 <button id="mobile-menu-btn" class="p-2 rounded-full bg-[#FDFBF6]/90 backdrop-blur-sm shadow-sm">
+                    <svg class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                 </button>
+            </div>
+        </div>
+        <div id="mobile-menu-panel" class="hidden md:hidden absolute top-20 right-4 bg-white rounded-2xl shadow-xl w-48 overflow-hidden">
+            <a href="#" data-view="about" class="block text-gray-700 px-4 py-3 hover:bg-gray-100">About Me</a>
+            <a href="#" data-view="work" class="block text-gray-700 px-4 py-3 hover:bg-gray-100">My Work</a>
+            <a href="#" data-view="testimonials" class="block text-gray-700 px-4 py-3 hover:bg-gray-100">Kind Words</a>
+        </div>
+    </header>
+
+    <!-- Main Content View (About Me, Testimonials, etc.) -->
+    <div id="main-view">
+        <main>
+            <section id="scene-hero" class="content-section">
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16 text-center lg:text-left">
+                    <div class="max-w-lg">
+                        <h1 class="text-5xl md:text-6xl leading-tight mb-6"><span class="animate-wave">👋</span> Hello there,<br><span class="whitespace-nowrap">I’m Mohit Barahate!</span></h1>
+                        <p class="text-md text-gray-600 mb-4">Thanks for stopping by. I'm glad you're here.</p>
+                        <p class="text-lg text-gray-800 leading-relaxed font-medium">They say everyone should have their own little corner of the internet. So, I built one. This is where my <span class="creative-underline">curiosity meets execution.</span></p>
+                        <a href="#scene-story" class="inline-block mt-8 text-lg bg-white py-3 px-6 rounded-full shadow-sm hover:shadow-md transition-shadow font-semibold text-gray-800 group">Allow me to introduce myself <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span></a>
+                    </div>
+                    <div id="avatar-container" class="lg:-mt-8">
+                         <dotlottie-wc src="https://lottie.host/90fd5a3f-ed8c-498e-ba6b-66bc39a11963/8EqkH4ZM3f.lottie" style="width: 350px; height: 350px;" speed="1" autoplay loop></dotlottie-wc>
+                    </div>
+                </div>
+            </section>
+            <section id="scene-story" class="content-section bg-alt">
+                <div class="w-full max-w-5xl mx-auto text-center">
+                     <h2 class="text-4xl md:text-5xl mb-12 fade-in-up">A Little About Me</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 items-center">
+                        <div class="about-card fade-in-up"><svg class="h-24 w-24 mx-auto mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="20" width="70" height="60" rx="5" fill="#81B29A"/><rect x="25" y="30" width="50" height="8" rx="4" fill="#FDFBF6"/><rect x="25" y="42" width="35" height="8" rx="4" fill="#FDFBF6"/><path d="M65 55C70.5228 55 75 59.4772 75 65C75 70.5228 70.5228 75 65 75C59.4772 75 55 70.5228 55 65C55 59.4772 59.4772 55 65 55Z" fill="#E3B23C"/><path d="M65 60V65H70" stroke="#FDFBF6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="text-2xl mb-2">By Day</h3><p class="text-gray-600">I’m a Product Manager, which basically means I write documents, ask “why?”, and try to make chaos look like it was always the plan.</p></div>
+                        <div class="about-card featured fade-in-up" style="transition-delay: 100ms;"><svg class="h-24 w-24 mx-auto mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50C10 72.0914 27.9086 90 50 90Z" fill="#3D405B"/><path d="M50 80C66.5685 80 80 66.5685 80 50C80 33.4315 66.5685 20 50 20C45.8294 20 41.8453 20.8415 38.2166 22.3867C47.0537 26.543 53 35.6373 53 46C53 58.1503 43.1503 68 31 68C29.9815 68 28.9806 67.9358 28.0019 67.8133C33.5023 75.1435 41.3681 80 50 80Z" fill="#A5A6F6"/></svg><h3 class="text-2xl mb-2">By Night</h3><p class="text-gray-600">I’m usually unwinding, playing around with tech stuff, or wondering the capabilities of AI.</p></div>
+                        <div class="about-card fade-in-up" style="transition-delay: 200ms;"><svg class="h-24 w-24 mx-auto mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 50C10 44.4772 14.4772 40 20 40H80C85.5228 40 90 44.4772 90 50V70C90 75.5228 85.5228 80 80 80H20C14.4772 80 10 75.5228 10 70V50Z" fill="#E07A5F"/><rect x="20" y="25" width="15" height="20" rx="5" fill="#81B29A"/><rect x="65" y="25" width="15" height="20" rx="5" fill="#81B29A"/></svg><h3 class="text-2xl mb-2">On Weekends</h3><p class="text-gray-600">I do what most people do, catch up on sleep, binge-watch shows, or just do absolutely nothing and call it “recharging".</p></div>
+                     </div>
+                </div>
+            </section>
+            <section id="scene-hub" class="content-section">
+                <div class="w-full max-w-5xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl mb-4 fade-in-up">A Few of My Favorite Things</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12 fade-in-up" style="transition-delay: 100ms;">I like to travel, build products, and spend time thinking about stuff. Here's where you can find my <span class="creative-underline">thoughts, work, and what inspires me.</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <a href="#" class="hub-card group fade-in-up" style="transition-delay: 200ms;"><svg class="h-10 w-10 mb-4 text-[#3D5A80]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg><h3 class="text-2xl mb-2">My Blog</h3><p class="text-gray-600 mb-4 flex-grow">My thoughts on tech, life, and everything in between.</p><span class="font-semibold text-[#3D5A80] group-hover:text-[#2c405a]">Read my articles &rarr;</span></a>
+                        <a href="#" class="hub-card group fade-in-up" style="transition-delay: 300ms;"><svg class="h-10 w-10 mb-4 text-[#588157]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg><h3 class="text-2xl mb-2">Book Picks</h3><p class="text-gray-600 mb-4 flex-grow">Books that have shaped my thinking and that I recommend.</p><span class="font-semibold text-[#588157] group-hover:text-[#416140]">See the list &rarr;</span></a>
+                        <a href="#" data-view="work" class="hub-card group fade-in-up nav-link-work" style="transition-delay: 400ms;"><svg class="h-10 w-10 mb-4 text-[#3D5A80]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg><h3 class="text-2xl mb-2">My Work</h3><p class="text-gray-600 mb-4 flex-grow">A selection of projects I've built and products I've shaped.</p><span class="font-semibold text-[#3D5A80] group-hover:text-[#2c405a]">View my experience &rarr;</span></a>
+                    </div>
+                </div>
+            </section>
+            <section id="scene-testimonials" class="content-section bg-alt">
+                <div class="w-full max-w-6xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl mb-4 fade-in-up">Kind Words</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-20 fade-in-up" style="transition-delay: 100ms;">What my friends and colleagues have to say...</p>
+                    <div id="testimonial-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 text-center">
+                        <div class="testimonial-card rotate-neg-2 fade-in-up" style="transition-delay: 200ms;"><div class="testimonial-avatar" style="background-color: #E07A5F;">JD</div><p class="testimonial-quote mb-4">"Mohit has this incredible ability to break down complex problems into simple, manageable parts. He's not just a great product thinker, but also a fantastic person to work with."</p><footer class="font-semibold text-gray-800">Jane Doe<div class="text-sm text-gray-500 font-normal">Product Manager</div></footer></div>
+                        <div class="testimonial-card rotate-1 fade-in-up" style="transition-delay: 300ms;"><div class="testimonial-avatar" style="background-color: #81B29A;">JS</div><p class="testimonial-quote mb-4">"Working on projects with Mohit is always a learning experience. His curiosity is infectious and he pushes everyone to think bigger and better. Also, a great friend!"</p><footer class="font-semibold text-gray-800">John Smith<div class="text-sm text-gray-500 font-normal">Software Engineer</div></footer></div>
+                        <div class="testimonial-card rotate-neg-1-5 fade-in-up" style="transition-delay: 400ms;"><div class="testimonial-avatar" style="background-color: #3D405B;">SA</div><p class="testimonial-quote mb-4">"His positive attitude is contagious. No matter how stressful a deadline is, Mohit keeps the team's morale high and focused on the goal. A true leader and a kind soul."</p><footer class="font-semibold text-gray-800">Sarah Adams<div class="text-sm text-gray-500 font-normal">UX Designer</div></footer></div>
+                        <div class="testimonial-card is-hidden rotate-1-8 fade-in-up" style="transition-delay: 500ms;"><div class="testimonial-avatar" style="background-color: #E3B23C;">MA</div><p class="testimonial-quote mb-4">"He's the first person I go to for brainstorming. Mohit has a unique perspective and an eye for details that others might miss. Invaluable to our team."</p><footer class="font-semibold text-gray-800">Mike Anderson<div class="text-sm text-gray-500 font-normal">Data Analyst</div></footer></div>
+                    </div>
+                    <div id="testimonial-actions" class="mt-20 flex flex-col sm:flex-row items-center justify-center gap-6">
+                        <button id="show-more-btn" class="text-gray-700 font-semibold py-3 px-6 rounded-full hover:bg-gray-200 transition-colors">Show all 4 kind words</button>
+                        <button id="openModalBtn" class="inline-flex items-center gap-3 bg-[#E07A5F] text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-[#d46a4f] transition-all transform hover:-translate-y-1 group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                            <span>Say something nice about Mohit</span><span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="bg-footer py-16 px-4 text-center">
+            <div class="max-w-xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Let's build something great together.</h2>
+                <p class="text-gray-600 mt-2 mb-8">Whether it's a new idea, a project, or just a hello—I'd love to hear from you.</p>
+                <form id="contact-form" class="w-full max-w-md mx-auto">
+                    <div id="form-step-1" class="flex gap-2"><input type="text" id="quick-message" placeholder="Send a quick message..." class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-[#E07A5F] focus:outline-none transition"><button type="button" id="send-btn" class="bg-[#E07A5F] text-white font-semibold px-6 py-3 rounded-full hover:bg-[#d46a4f] transition">Send</button></div>
+                    <div id="form-step-2" class="hidden"><div class="space-y-4"><input type="text" id="user-name" placeholder="Your Name" required class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-[#E07A5F] focus:outline-none transition"><input type="email" id="user-email" placeholder="Your Email" required class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-[#E07A5F] focus:outline-none transition"></div><div class="flex gap-2 mt-4"><button type="button" id="back-btn" class="w-1/3 bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-full hover:bg-gray-300 transition">Back</button><button type="submit" class="w-2/3 bg-[#312F2F] text-white font-semibold px-6 py-3 rounded-full hover:bg-black transition">Submit</button></div></div>
+                </form>
+                <div class="flex justify-center space-x-6 my-10">
+                    <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.335 18.335H15.67v-4.177c0-.996-.02-2.277-1.387-2.277-1.389 0-1.601 1.086-1.601 2.205v4.249h-2.666V9.75h2.56v1.17h.035c.358-.678 1.224-1.387 2.525-1.387 2.701 0 3.2 1.777 3.2 4.091v4.711zM7.003 8.574a1.574 1.574 0 11-3.148 0 1.574 1.574 0 013.148 0zM8.571 18.335H5.432V9.75h3.14v8.585z" clip-rule="evenodd" /></svg></a>
+                    <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" id="mail-icon" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></a>
+                    <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+                </div>
+                <p class="text-sm font-medium text-gray-600">Handcrafted with curiosity by Mohit Barahate &copy; <span class="dynamic-year"></span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Work View (hidden by default) -->
+    <div id="work-view" class="hidden">
+        <div class="work-container">
+            <div class="work-sidebar">
+                <div class="h-full flex flex-col">
+                    <div>
+                        <h2 class="text-4xl">Mohit Barahate</h2>
+                        <p class="text-lg text-gray-600 mt-1">AI - Product Manager</p>
+                        <p class="text-gray-400 mt-4 leading-relaxed">Part detective, part diplomat, part builder, but full-time clarity-seeker.</p>
+                    </div>
+                    <nav id="work-nav" class="my-12">
+                        <a href="#work-experience" class="work-nav-link">My Experience</a>
+                        <a href="#work-projects" class="work-nav-link">Projects</a>
+                        <a href="#work-contact" class="work-nav-link">Get in Touch</a>
+                    </nav>
+                </div>
+            </div>
+            <div class="work-content">
+                <div class="work-content-inner">
+                    <section id="work-about" class="work-section pt-0">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                            <div class="md:col-span-2"><p class="text-xl leading-relaxed text-gray-700">Obsessed with the 'why', I build products that are both functional and genuinely <span class="gradient-underline font-semibold">delightful</span>. My passion is finding clarity at the intersection of user needs, business goals, and technical <span class="gradient-underline font-semibold">feasibility</span>.</p></div>
+                            <div class="flex items-center justify-center"><dotlottie-wc id="interactive-lottie" src="https://lottie.host/a145265b-0e81-4187-91bc-697230737b6b/KJxJngRUEM.lottie" style="width: 300px;height: 300px" speed="1" autoplay loop></dotlottie-wc></div>
+                        </div>
+                    </section>
+                    <section id="work-experience" class="work-section section-bg-alt">
+                        <h3 class="text-4xl mb-10">My Experience</h3>
+                        <div class="experience-timeline">
+                            <div class="timeline-line"><div id="timeline-progress"></div></div>
+                            <div class="experience-card"><div class="flex justify-between items-start"><div><p class="font-mono text-sm text-gray-500">2023 - Present</p><h4 class="text-2xl mt-1 job-title">Senior AI Product Manager</h4><p class="text-lg text-gray-600 font-medium">InnovateTech Solutions</p></div><div class="expand-icon text-gray-400 p-2"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div></div><div class="details-content text-gray-700"><ul class="list-disc list-inside space-y-2"><li>Led the development of a generative AI platform, increasing user engagement by 40%.</li><li>Defined product strategy and roadmap for a suite of AI-powered analytics tools.</li></ul></div></div>
+                            <div class="experience-card"><div class="flex justify-between items-start"><div><p class="font-mono text-sm text-gray-500">2020 - 2023</p><h4 class="text-2xl mt-1 job-title">Product Manager</h4><p class="text-lg text-gray-600 font-medium">DataDriven Inc.</p></div><div class="expand-icon text-gray-400 p-2"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div></div><div class="details-content text-gray-700"><ul class="list-disc list-inside space-y-2"><li>Managed the lifecycle of a B2B SaaS product from conception to launch.</li><li>Improved feature adoption by 25% through A/B testing and data analysis.</li></ul></div></div>
+                            <div class="experience-card"><div class="flex justify-between items-start"><div><p class="font-mono text-sm text-gray-500">2018 - 2020</p><h4 class="text-2xl mt-1 job-title">Associate Product Manager</h4><p class="text-lg text-gray-600 font-medium">NextGen Apps</p></div><div class="expand-icon text-gray-400 p-2"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></div></div><div class="details-content text-gray-700"><ul class="list-disc list-inside space-y-2"><li>Supported the product team in defining requirements and writing user stories.</li><li>Analyzed product metrics to inform feature prioritization.</li></ul></div></div>
+                        </div>
+                    </section>
+                    <section id="work-projects" class="work-section">
+                        <h3 class="text-4xl mb-10">Projects</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="project-card"><img src="https://placehold.co/600x400/F0EBE3/312F2F?text=Curiosity+AI" alt="Curiosity AI Project" class="rounded-lg mb-4 w-full h-auto"><h4 class="text-2xl">Curiosity AI</h4><p class="text-gray-600 mt-2">A personal AI assistant that helps you explore new topics and learn new things.</p><div class="mt-4 flex flex-wrap gap-2"><span class="project-tag">GPT-4</span><span class="project-tag">Vector DB</span><span class="project-tag">Python</span></div></div>
+                             <div class="project-card"><img src="https://placehold.co/600x400/F0EBE3/312F2F?text=PM+Roadmap+Tool" alt="PM Roadmap Tool Project" class="rounded-lg mb-4 w-full h-auto"><h4 class="text-2xl">PM Roadmap Tool</h4><p class="text-gray-600 mt-2">An open-source tool to help new product managers create and visualize their first product roadmaps.</p><div class="mt-4 flex flex-wrap gap-2"><span class="project-tag">Open Source</span><span class="project-tag">React</span><span class="project-tag">Figma</span></div></div>
+                        </div>
+                    </section>
+                    <section id="work-contact" class="work-section">
+                         <div class="text-center">
+                            <h3 class="text-4xl">Let's build something great.</h3>
+                            <p class="text-lg text-gray-600 mt-3 max-w-xl mx-auto">Have a project in mind or just want to say hello? I'd love to hear from you.</p>
+                            <div class="mt-6 flex justify-center"><div class="relative flex items-center bg-white pl-8 pr-2 py-2 rounded-full shadow-md"><span class="text-gray-400 text-lg">Send a quick message...</span><a href="mailto:hello@mohit.com" class="ml-4 accent-bg text-white font-bold px-8 py-3 rounded-full shadow-md hover:shadow-lg transition-shadow text-lg">Send</a></div></div>
+                         </div>
+                    </section>
+                    <!-- Simplified Footer for Work View -->
+                    <section class="work-section text-center py-12">
+                        <div class="flex justify-center space-x-6 mb-6">
+                            <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.335 18.335H15.67v-4.177c0-.996-.02-2.277-1.387-2.277-1.389 0-1.601 1.086-1.601 2.205v4.249h-2.666V9.75h2.56v1.17h.035c.358-.678 1.224-1.387 2.525-1.387 2.701 0 3.2 1.777 3.2 4.091v4.711zM7.003 8.574a1.574 1.574 0 11-3.148 0 1.574 1.574 0 013.148 0zM8.571 18.335H5.432V9.75h3.14v8.585z" clip-rule="evenodd" /></svg></a>
+                            <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></a>
+                            <a href="#" class="text-gray-500 hover:text-[#E07A5F] transition-colors"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+                        </div>
+                        <p class="text-sm font-medium text-gray-600">Handcrafted with curiosity by Mohit Barahate &copy; <span class="dynamic-year"></span></p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fab-container fixed bottom-6 right-6 z-50"><a href="#" class="fab-menu-item h-12 w-12 bg-white rounded-full shadow-md"><svg class="h-6 w-6 text-gray-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.335 18.335H15.67v-4.177c0-.996-.02-2.277-1.387-2.277-1.389 0-1.601 1.086-1.601 2.205v4.249h-2.666V9.75h2.56v1.17h.035c.358-.678 1.224-1.387 2.525-1.387 2.701 0 3.2 1.777 3.2 4.091v4.711zM7.003 8.574a1.574 1.574 0 11-3.148 0 1.574 1.574 0 013.148 0zM8.571 18.335H5.432V9.75h3.14v8.585z" clip-rule="evenodd" /></svg></a><a href="#" class="fab-menu-item h-12 w-12 bg-white rounded-full shadow-md"><svg class="h-6 w-6 text-gray-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="#" class="fab-menu-item h-12 w-12 bg-white rounded-full shadow-md"><svg class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg></a><a href="#" class="fab-menu-item h-12 w-12 bg-white rounded-full shadow-md"><svg class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></a><button id="fab-main-btn" class="fab-main-btn flex items-center justify-center h-16 w-16 bg-[#E07A5F] rounded-full text-white shadow-lg"><svg class="h-8 w-8 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg></button></div>
+    <div id="copy-toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollToPlugin.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+            // --- Element References ---
+            const mainView = document.getElementById('main-view');
+            const workView = document.getElementById('work-view');
+            const allNavLinks = document.querySelectorAll('.nav-link, .nav-link-work');
+            const mainNavLinks = document.querySelectorAll('#main-nav .nav-link');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+            const fabContainer = document.querySelector('.fab-container');
+            const fabMainBtn = document.getElementById('fab-main-btn');
+            const toast = document.getElementById('copy-toast');
+
+            // --- View Switching Logic ---
+            function switchView(viewName) {
+                // Deactivate all nav links first
+                mainNavLinks.forEach(l => l.classList.remove('active'));
+
+                if (viewName === 'work') {
+                    mainView.classList.add('hidden');
+                    workView.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Lock scroll for work view layout
+                    // Activate the 'My Work' nav link
+                    document.querySelector('#main-nav .nav-link[data-view="work"]').classList.add('active');
+                    // Initialize or refresh GSAP animations for the work view
+                    initWorkAnimations();
+                } else {
+                    workView.classList.add('hidden');
+                    mainView.classList.remove('hidden');
+                    document.body.style.overflow = 'auto'; // Restore scroll for main view
+                    
+                    if (viewName === 'about') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        document.querySelector('#main-nav .nav-link[data-view="about"]').classList.add('active');
+                    } else if (viewName === 'testimonials') {
+                        document.getElementById('scene-testimonials').scrollIntoView({ behavior: 'smooth' });
+                         document.querySelector('#main-nav .nav-link[data-view="testimonials"]').classList.add('active');
+                    }
+                }
+                mobileMenuPanel.classList.add('hidden'); // Close mobile menu on selection
+            }
+
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const view = link.getAttribute('data-view');
+                    if (view) {
+                        switchView(view);
+                    }
+                });
+            });
+
+            // --- Main View Logic ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            const showMoreBtn = document.getElementById('show-more-btn');
+            if (showMoreBtn) {
+                const hiddenCards = document.querySelectorAll('.testimonial-card.is-hidden');
+                let isExpanded = false;
+                showMoreBtn.addEventListener('click', () => {
+                    isExpanded = !isExpanded;
+                    hiddenCards.forEach(card => card.classList.toggle('is-hidden'));
+                    showMoreBtn.textContent = isExpanded ? 'Show less' : `Show all ${3 + hiddenCards.length} kind words`;
+                });
+            }
+
+            // --- Work View Logic & Animations ---
+            let workAnimationsInitialized = false;
+            function initWorkAnimations() {
+                if (workAnimationsInitialized) return; // Run only once
+                workAnimationsInitialized = true;
+
+                const workContent = document.querySelector('.work-content');
+                const workNavLinks = gsap.utils.toArray('.work-nav-link');
+                const workSections = gsap.utils.toArray('.work-section');
+                const experienceCards = gsap.utils.toArray('.experience-card');
+                const timelineProgress = document.getElementById('timeline-progress');
+                const experienceTimeline = document.querySelector('.experience-timeline');
+                const lottiePlayer = document.getElementById('interactive-lottie');
+
+                gsap.from(workNavLinks, { duration: 0.8, x: -30, opacity: 0, stagger: 0.15, ease: 'power2.out', delay: 0.5 });
+                
+                if(lottiePlayer) {
+                    lottiePlayer.addEventListener('mouseenter', () => gsap.to(lottiePlayer, { duration: 0.5, 'speed': 2 }));
+                    lottiePlayer.addEventListener('mouseleave', () => gsap.to(lottiePlayer, { duration: 0.5, 'speed': 1 }));
+                }
+
+                if (workContent) {
+                    ScrollTrigger.create({ scroller: workContent, trigger: experienceTimeline, start: "top 150px", end: "bottom bottom-=150px", scrub: 0.5, onUpdate: self => gsap.to(timelineProgress, { height: `${self.progress * 100}%`, ease: 'none' }) });
+                    experienceCards.forEach(card => ScrollTrigger.create({ scroller: workContent, trigger: card, start: "top 60%", end: "bottom 40%", toggleClass: "active" }));
+                    workSections.forEach(section => {
+                        ScrollTrigger.create({ scroller: workContent, trigger: section, start: "top 40%", end: "bottom 60%", onToggle: self => { if (self.isActive) { const targetId = section.getAttribute('id'); workNavLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === `#${targetId}`) link.classList.add('active'); }); } } });
+                    });
+                    workNavLinks.forEach(link => { link.addEventListener('click', e => { e.preventDefault(); const target = document.querySelector(link.getAttribute('href')); if (target) gsap.to(workContent, { scrollTo: { y: target, autoKill: false, offsetY: 20 }, duration: 1.2, ease: 'power2.inOut' }); }); });
+                    experienceCards.forEach(card => card.addEventListener('click', () => card.classList.toggle('expanded')));
+                }
+            }
+
+            // --- Shared Logic (Menus, Footer, Contact) ---
+            mobileMenuBtn.addEventListener('click', () => mobileMenuPanel.classList.toggle('hidden'));
+            fabMainBtn.addEventListener('click', () => fabContainer.classList.toggle('is-active'));
+            document.querySelectorAll('.dynamic-year').forEach(span => span.textContent = new Date().getFullYear());
+
+            document.getElementById('mail-icon')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                const email = 'mohitbarahate@gmail.com';
+                const textarea = document.createElement('textarea');
+                textarea.value = email;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    toast.textContent = `${email} copied`;
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2000);
+                } catch (err) { console.error('Failed to copy email: ', err); }
+                document.body.removeChild(textarea);
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            if(contactForm) {
+                const formStep1 = document.getElementById('form-step-1');
+                const formStep2 = document.getElementById('form-step-2');
+                document.getElementById('send-btn').addEventListener('click', () => { formStep1.classList.add('hidden'); formStep2.classList.remove('hidden'); });
+                document.getElementById('back-btn').addEventListener('click', () => { formStep2.classList.add('hidden'); formStep1.classList.remove('hidden'); });
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const userEmailInput = document.getElementById('user-email');
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmailInput.value)) {
+                        userEmailInput.style.borderColor = 'red';
+                        toast.textContent = 'Please enter a valid email.';
+                        toast.classList.add('show');
+                        setTimeout(() => { toast.classList.remove('show'); userEmailInput.style.borderColor = ''; }, 2000);
+                        return;
+                    }
+                    const name = document.getElementById('user-name').value;
+                    toast.textContent = `Thanks, ${name}! Message sent.`;
+                    toast.classList.add('show');
+                    setTimeout(() => { toast.classList.remove('show'); formStep2.classList.add('hidden'); formStep1.classList.remove('hidden'); contactForm.reset(); }, 3000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
